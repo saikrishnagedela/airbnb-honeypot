@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Airbnb Honeypot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Additional styles for login page */
+        .login-hero {
+            background: url('https://static.vecteezy.com/system/resources/thumbnails/013/087/516/small_2x/diagonal-golden-line-glass-cube-on-black-background-illustration-of-website-banner-poster-sign-corporate-business-social-media-post-billboard-agency-advertising-media-motion-video-animation-wave-vector.jpg') no-repeat center center;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-form-container {
+            background-color: rgba(0,0,0,0.6);
+            padding: 40px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .login-form-container h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+            color: #ff5a5f;
+        }
+
+        .login-form-container input[type="text"],
+        .login-form-container input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: none;
+        }
+
+        .login-form-container .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin: 10px 0 20px 0;
+            font-size: 14px;
+        }
+
+        .login-form-container .checkbox-container input {
+            margin-right: 10px;
+        }
+
+        .login-form-container button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: #ff5a5f;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-form-container button:hover {
+            background-color: #e04e52;
+        }
+
+        .login-form-container a {
+            color: #ff5a5f;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .login-form-container a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">Airbnb Honeypot</div>
+    <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+
+        <a href="{{ url_for('listings') }}">Listings</a>
+        <a href="{{ url_for('booking') }}">Book Now</a>
+    </div>
+</nav>
+
+<!-- Login Form Hero Section -->
+<section class="login-hero">
+    <div class="login-form-container">
+        <h2>Login</h2>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            
+            <div class="checkbox-container">
+                <input type="checkbox" name="remember" id="remember">
+                <label for="remember">Remember Me</label>
+            </div>
+            
+            <button type="submit">Login</button>
+        </form>
+        <p style="margin-top:15px;">Forgot your <a href="#">password?</a></p>
+    </div>
+</section>
+
+<footer>
+    &copy; 2025 Airbnb Honeypot. All rights reserved.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airbnb Honeypot</title>
+<style>
+    /* Reset and fonts */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Arial', sans-serif;
+    }
+
+    body {
+        background-color: #f7f7f7;
+        color: #333;
+    }
+
+    /* Navbar */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 50px;
+        background-color: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    nav .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #ff5a5f;
+    }
+
+    nav a {
+        text-decoration: none;
+        margin-left: 20px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    nav a:hover {
+        color: #ff5a5f;
+    }
+
+    /* Hero Section */
+    .hero {
+        background: url('https://media.istockphoto.com/id/1412212993/photo/empty-wooden-desk-with-a-blurred-villa-house-background.jpg?s=612x612&w=0&k=20&c=qwgU7qivMQ3h7GFmBQ6L3_hKpK4Ln7xk7RLhgTRYxWE=') no-repeat center center;
+        background-size: cover;
+        height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        position: relative;
+    }
+
+    .hero::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-content h1 {
+        font-size: 50px;
+        margin-bottom: 20px;
+    }
+
+    .hero-content p {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    .hero-content a {
+        text-decoration: none;
+        background-color: #ff5a5f;
+        padding: 15px 30px;
+        border-radius: 8px;
+        color: white;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+
+    .hero-content a:hover {
+        background-color: #e04e52;
+    }
+
+    /* Featured Cards */
+    .cards-section {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    .cards-section h2 {
+        text-align: center;
+        font-size: 32px;
+        color: #ff5a5f;
+        margin-bottom: 30px;
+    }
+
+    .cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background-color: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .card-content {
+        padding: 15px;
+    }
+
+    .card-content h3 {
+        font-size: 20px;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+    .card-content p {
+        font-size: 16px;
+        color: #555;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 20px;
+        background-color: #fff;
+        color: #333;
+        margin-top: 50px;
+        box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">Airbnb Honeypot</div>
+    <div class="nav-links">
+       <a href="/login">Login</a>
+<a href="/listings">Listings</a>
+<a href="/booking">Book Now</a>
+
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Discover Amazing Stays</h1>
+        <p>Experience beautiful homes and unique stays around the world</p>
+        <a href="/listings">Explore Listings</a>
+    </div>
+</section>
+
+<!-- Featured Cards -->
+<section class="cards-section">
+    <h2>Featured Listings</h2>
+    <div class="cards-container">
+        <div class="card">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/006/852/804/small_2x/abstract-blue-background-simple-design-for-your-website-free-vector.jpg">
+            <div class="card-content">
+                <h3>Modern Apartment</h3>
+                <p>City Center - $120/night</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://cdn.dribbble.com/userupload/6508147/file/original-11794da09cf2fda821918b0be52877cf.jpg?format=webp&resize=400x300&vertical=center">
+            <div class="card-content">
+                <h3>Luxury Villa</h3>
+                <p>Beachfront - $350/night</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://img.freepik.com/free-vector/circles-background-dark-tones_60389-166.jpg?semt=ais_hybrid&w=740&q=80">
+            <div class="card-content">
+                <h3>Cozy Cabin</h3>
+                <p>Mountains - $80/night</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://images.freecreatives.com/wp-content/uploads/2016/04/Minimalistic-Website-Background.jpg">
+            <div class="card-content">
+                <h3>Beach House</h3>
+                <p>Seaside - $220/night</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    &copy; 2025 Airbnb Honeypot. All rights reserved.
+</footer>
+
+</body>
+</html>

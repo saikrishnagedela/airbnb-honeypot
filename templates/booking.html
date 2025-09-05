@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book a Stay - Airbnb Honeypot</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: url('https://nyxmoros.wordpress.com/wp-content/uploads/2015/03/beautiful-sphere-website-backgrounds-different-113494.jpg') no-repeat center center fixed;
+        background-size: cover;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .booking-container {
+        background-color: rgba(255,255,255,0.9);
+        padding: 40px;
+        border-radius: 12px;
+        width: 400px;
+    }
+    .booking-container h2 {
+        color: #ff5a5f;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .booking-container input {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+    .booking-container button {
+        width: 100%;
+        padding: 12px;
+        background-color: #ff5a5f;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    .booking-container button:hover {
+        background-color: #e04e52;
+    }
+</style>
+</head>
+<body>
+<div class="booking-container">
+    <h2>Book a Stay</h2>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Full Name" required><br>
+        <input type="email" name="email" placeholder="Email Address" required><br>
+        <input type="text" name="creditcard" placeholder="Credit Card Number" required><br>
+        <button type="submit">Book Now</button>
+    </form>
+</div>
+</body>
+</html>
